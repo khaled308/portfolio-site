@@ -58,7 +58,8 @@
         "label": "Repository",
         "href": "https://github.com/khaled308/ecommerce-api-node"
       }
-    ]
+    ],
+    "liveUrl": "https://ecommerce-api-node-five.vercel.app"
   },
   {
     "category": "backend devops",

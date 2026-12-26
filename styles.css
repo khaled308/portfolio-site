@@ -1543,3 +1543,34 @@
           box-shadow: none;
         }
       }
+
+/* Project card links: two icons, same weight as the tags beside them, fixed size
+   so nothing moves when the list renders. */
+.card-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-links .icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(12, 23, 29, 0.14));
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.card-links .icon-link:hover,
+.card-links .icon-link:focus-visible {
+  background: var(--panel-2, rgba(12, 23, 29, 0.06));
+  border-color: currentColor;
+}
+
+.card-links .icon-link svg {
+  display: block;
+}

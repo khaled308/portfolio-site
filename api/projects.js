@@ -76,6 +76,12 @@ function validateProject(input) {
     throw badRequest("category is a lowercase filter name such as backend or devops");
   }
 
+  const liveUrl = cleanString(input.liveUrl, LIMITS.href, "liveUrl", false);
+  if (liveUrl) {
+    if (!/^https:\/\/[^\s]+$/.test(liveUrl)) throw badRequest("liveUrl must be an https URL");
+    project.liveUrl = liveUrl;
+  }
+
   project.highlights = cleanList(input.highlights, LIMITS.highlights, "highlights", (item) => {
     if (!item || typeof item !== "object") throw badRequest("each highlight must be an object");
     const highlight = {
