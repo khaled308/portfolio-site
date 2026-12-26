@@ -266,46 +266,5 @@
         "href": "https://github.com/khaled308/terraform-ansible-cicd"
       }
     ]
-  },
-  {
-    "category": "backend",
-    "number": "08",
-    "type": "",
-    "title": "EventFlow",
-    "subtitle": "The frame for an event-driven service.",
-    "description": "A deliberately honest work in progress: the platform layer is being built before the domain, with no business logic pretending to exist yet.",
-    "highlights": [
-      {
-        "lead": "Separate API and worker entrypoints",
-        "text": "in one TypeScript codebase."
-      },
-      {
-        "lead": "Typed configuration",
-        "text": "fails fast when required environment is missing."
-      },
-      {
-        "lead": "Structured pino logs",
-        "text": ", graceful shutdown, and Vitest tooling."
-      }
-    ],
-    "flow": [
-      "API",
-      "Worker",
-      "Platform",
-      "Shared"
-    ],
-    "tags": [
-      "TypeScript",
-      "Express 5",
-      "Zod",
-      "pino",
-      "Vitest"
-    ],
-    "links": [
-      {
-        "label": "Repository",
-        "href": "https://github.com/khaled308/EventFlow"
-      }
-    ]
   }
 ]
