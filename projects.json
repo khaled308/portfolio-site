@@ -306,33 +306,5 @@
         "href": "https://github.com/khaled308/EventFlow"
       }
     ]
-  },
-  {
-    "title": "API smoke test",
-    "type": "Check",
-    "category": "backend",
-    "subtitle": "Written through the projects API to prove the write path.",
-    "description": "This entry exists only long enough to prove that a write goes through the API into projects.json and back out to the page.",
-    "highlights": [
-      {
-        "lead": "Written",
-        "text": "through the API, not by hand"
-      }
-    ],
-    "flow": [
-      "POST",
-      "GitHub",
-      "Deploy"
-    ],
-    "tags": [
-      "API"
-    ],
-    "links": [
-      {
-        "label": "Repository",
-        "href": "https://github.com/khaled308/portfolio-site"
-      }
-    ],
-    "number": "09"
   }
 ]
