@@ -127,7 +127,7 @@
     card.setAttribute("data-category", project.category || "");
 
     var top = el("div", "project-top");
-    top.appendChild(el("span", "project-number", project.number || ""));
+    top.appendChild(el("span", "project-number", project.position || ""));
     top.appendChild(el("span", "project-type", project.type || ""));
     card.appendChild(top);
 
@@ -194,7 +194,10 @@
     // Insert the rendered cards before the first hand-written one, then drop the
     // old ones: removing them first would leave nothing to insert against.
     var fragment = document.createDocumentFragment();
-    projects.forEach(function (project) {
+    // The number comes from the position in the list, so adding a project
+    // through the API cannot leave a gap or a duplicate behind.
+    projects.forEach(function (project, index) {
+      project.position = String(index + 1).padStart(2, "0");
       fragment.appendChild(renderCard(project));
     });
 
