@@ -152,14 +152,18 @@
     if (!existing.length) return;
 
     var parent = existing[0].parentNode;
-    var anchor = existing[0];
+
+    // Insert the rendered cards before the first hand-written one, then drop the
+    // old ones: removing them first would leave nothing to insert against.
+    var fragment = document.createDocumentFragment();
+    projects.forEach(function (project) {
+      fragment.appendChild(renderCard(project));
+    });
+
+    parent.insertBefore(fragment, existing[0]);
 
     existing.forEach(function (card) {
       card.remove();
-    });
-
-    projects.forEach(function (project) {
-      parent.insertBefore(renderCard(project), anchor);
     });
   }
 
