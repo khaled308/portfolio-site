@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Khaled Yassin's portfolio page and the small API that manages its project list",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

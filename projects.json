@@ -1,0 +1,310 @@
+[
+  {
+    "category": "backend",
+    "number": "02",
+    "type": "Backend API",
+    "title": "E-commerce REST API",
+    "subtitle": "A contract-first API in TypeScript.",
+    "description": "Products, categories, reviews, carts, coupons, and wishlist modules share one set of conventions instead of drifting endpoint by endpoint.",
+    "highlights": [
+      {
+        "lead": "Live at ecommerce-api-node-five.vercel.app",
+        "text": ", with the OpenAPI docs served by the app at /api-docs."
+      },
+      {
+        "lead": "27 integration tests",
+        "text": "(Supertest + Vitest) run against a real MySQL database on every push, and a GitHub Actions pipeline deploys only when the suite passes."
+      },
+      {
+        "lead": "Orders",
+        "text": "compute their total on the server, decrement stock inside a transaction with the product row locked, and move through an explicit status machine."
+      },
+      {
+        "lead": "Cloudinary uploads",
+        "text": "with file type and size limits, and a swappable mail module for order confirmations."
+      },
+      {
+        "lead": "13 documented OpenAPI paths",
+        "text": "served by the application at /api-docs."
+      },
+      {
+        "lead": "8 domain modules",
+        "text": "with routes, controllers, services, and models."
+      },
+      {
+        "lead": "9 migrations and seeders",
+        "text": "make schema changes reviewable."
+      }
+    ],
+    "flow": [
+      "OpenAPI",
+      "Express modules",
+      "Sequelize",
+      "MySQL"
+    ],
+    "tags": [
+      "TypeScript",
+      "Express",
+      "Sequelize",
+      "MySQL",
+      "JWT"
+    ],
+    "links": [
+      {
+        "label": "Live API",
+        "href": "https://ecommerce-api-node-five.vercel.app/api-docs/"
+      },
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/ecommerce-api-node"
+      }
+    ]
+  },
+  {
+    "category": "backend devops",
+    "number": "03",
+    "type": "Realtime",
+    "title": "Real-Time Chat",
+    "subtitle": "Messaging across more than one server.",
+    "description": "Two backend instances run in the same Compose stack, forcing the multi-instance WebSocket problem into the open instead of hiding it behind one process.",
+    "highlights": [
+      {
+        "lead": "Cookie-authenticated WebSockets",
+        "text": "verify the JWT during the handshake."
+      },
+      {
+        "lead": "Redis pub/sub",
+        "text": "routes messages to the instance holding the recipient."
+      },
+      {
+        "lead": "MongoDB persistence",
+        "text": "happens before delivery."
+      }
+    ],
+    "flow": [
+      "Client A",
+      "Instance A",
+      "Redis",
+      "Instance B"
+    ],
+    "tags": [
+      "Express",
+      "ws",
+      "Redis",
+      "MongoDB",
+      "Docker"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/chat-app"
+      }
+    ]
+  },
+  {
+    "category": "backend",
+    "number": "04",
+    "type": "Data model",
+    "title": "Blogify",
+    "subtitle": "A publishing platform, modelled properly.",
+    "description": "The interesting work is the relationship graph: follows, blocks, likes, profile views, and comments that can reply to other comments.",
+    "highlights": [
+      {
+        "lead": "9 Prisma models",
+        "text": "with composite keys preventing duplicate relationships."
+      },
+      {
+        "lead": "Nested comments",
+        "text": "use a self-referencing relation with cascade rules."
+      },
+      {
+        "lead": "Zod at the request edge",
+        "text": "keeps invalid input out of services."
+      }
+    ],
+    "flow": [
+      "React",
+      "Zod",
+      "Express",
+      "Prisma",
+      "MySQL"
+    ],
+    "tags": [
+      "TypeScript",
+      "Prisma",
+      "MySQL",
+      "Zod",
+      "React"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/blogify"
+      }
+    ]
+  },
+  {
+    "category": "devops backend",
+    "number": "05",
+    "type": "DevOps",
+    "title": "Three-Tier Stack",
+    "subtitle": "One system, built twice: Compose and Kubernetes.",
+    "description": "The same four services run behind an Nginx gateway in Docker Compose, then again as Kubernetes manifests on kind.",
+    "highlights": [
+      {
+        "lead": "One published port:",
+        "text": "the gateway is the only public entry point."
+      },
+      {
+        "lead": "Internal database network",
+        "text": "gives PostgreSQL no route to the internet."
+      },
+      {
+        "lead": "Healthchecks",
+        "text": "replace sleep loops during startup."
+      }
+    ],
+    "flow": [
+      "Browser",
+      "Nginx",
+      "Node API",
+      "PostgreSQL"
+    ],
+    "tags": [
+      "Nginx",
+      "Docker Compose",
+      "Kubernetes",
+      "kind",
+      "PostgreSQL"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/three-tier-devops-project"
+      }
+    ]
+  },
+  {
+    "category": "devops",
+    "number": "06",
+    "type": "AWS · IaC",
+    "title": "AWS Three-Tier IaC",
+    "subtitle": "A cloud network described as reusable modules.",
+    "description": "Terraform builds the VPC, security groups, load balancer, and autoscaling compute tier as separate concerns with explicit inputs and outputs.",
+    "highlights": [
+      {
+        "lead": "Public and private subnets",
+        "text": "across two availability zones."
+      },
+      {
+        "lead": "Application Load Balancer",
+        "text": "fronts the compute tier."
+      },
+      {
+        "lead": "Auto Scaling group",
+        "text": "keeps two instances and can grow to five."
+      }
+    ],
+    "flow": [
+      "Terraform",
+      "VPC",
+      "ALB",
+      "Auto Scaling"
+    ],
+    "tags": [
+      "Terraform",
+      "AWS VPC",
+      "ALB",
+      "EC2",
+      "RDS"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/3-tier-architecture-aws-terraform"
+      }
+    ]
+  },
+  {
+    "category": "devops",
+    "number": "07",
+    "type": "CI/CD",
+    "title": "Terraform + Ansible Pipeline",
+    "subtitle": "From infrastructure apply to a running container.",
+    "description": "A GitLab pipeline connects tools that do not naturally know about each other: Terraform creates the host, Ansible configures it, Docker runs the workload.",
+    "highlights": [
+      {
+        "lead": "Remote state in S3",
+        "text": "keeps local and pipeline runs aligned."
+      },
+      {
+        "lead": "Generated Ansible inventory",
+        "text": "carries the new instance IP forward."
+      },
+      {
+        "lead": "Six stages",
+        "text": ", including validate and a manually gated destroy."
+      }
+    ],
+    "flow": [
+      "GitLab CI",
+      "Terraform",
+      "Ansible",
+      "Docker"
+    ],
+    "tags": [
+      "Terraform",
+      "Ansible",
+      "AWS",
+      "GitLab CI",
+      "Docker"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/terraform-ansible-cicd"
+      }
+    ]
+  },
+  {
+    "category": "backend",
+    "number": "08",
+    "type": "",
+    "title": "EventFlow",
+    "subtitle": "The frame for an event-driven service.",
+    "description": "A deliberately honest work in progress: the platform layer is being built before the domain, with no business logic pretending to exist yet.",
+    "highlights": [
+      {
+        "lead": "Separate API and worker entrypoints",
+        "text": "in one TypeScript codebase."
+      },
+      {
+        "lead": "Typed configuration",
+        "text": "fails fast when required environment is missing."
+      },
+      {
+        "lead": "Structured pino logs",
+        "text": ", graceful shutdown, and Vitest tooling."
+      }
+    ],
+    "flow": [
+      "API",
+      "Worker",
+      "Platform",
+      "Shared"
+    ],
+    "tags": [
+      "TypeScript",
+      "Express 5",
+      "Zod",
+      "pino",
+      "Vitest"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/EventFlow"
+      }
+    ]
+  }
+]
