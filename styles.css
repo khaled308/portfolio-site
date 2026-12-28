@@ -294,8 +294,23 @@
       .hero-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 10px;
         margin-top: 34px;
+      }
+
+      .hero-actions .button {
+        padding-inline: 16px;
+      }
+
+      @media (min-width: 621px) and (max-width: 660px), (min-width: 981px) and (max-width: 1199px) {
+        .hero-actions {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, max-content));
+        }
+
+        .hero-actions .button:first-child {
+          grid-column: 1 / -1;
+        }
       }
 
       .button {
@@ -1415,7 +1430,8 @@
           grid-template-columns: 1fr 1fr;
         }
 
-        .hero-actions .button:first-child {
+        .hero-actions .button:first-child,
+        .hero-actions .button:last-child {
           grid-column: 1 / -1;
         }
 
