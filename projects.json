@@ -266,5 +266,61 @@
         "href": "https://github.com/khaled308/terraform-ansible-cicd"
       }
     ]
+  },
+  {
+    "category": "backend",
+    "number": "08",
+    "type": "Generative AI",
+    "title": "LLM Chat Application",
+    "subtitle": "A chat app where the answer is written onto the screen.",
+    "description": "FastAPI streams the model's reply over Server-Sent Events, so the browser paints it token by token instead of waiting for a finished message, and the conversation is saved in Postgres as it goes.",
+    "highlights": [
+      {
+        "lead": "Server-Sent Events",
+        "text": "carry the reply in chunks; the React client reads the stream with fetch, because EventSource cannot send a POST body or an Authorization header."
+      },
+      {
+        "lead": "A token version",
+        "text": "in the JWT claims ends every session already handed out when the password changes or the user logs out."
+      },
+      {
+        "lead": "20 messages a day",
+        "text": "and a 500-token cap on each reply keep a public demo from spending the provider's credit."
+      },
+      {
+        "lead": "Six tables",
+        "text": "in PostgreSQL through SQLAlchemy 2, with Alembic owning the migrations."
+      },
+      {
+        "lead": "16 tests",
+        "text": "run with no network and no database server, replacing the model call with a fake async generator."
+      }
+    ],
+    "flow": [
+      "React",
+      "FastAPI",
+      "SSE",
+      "LLM"
+    ],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "JWT",
+      "SSE",
+      "React"
+    ],
+    "links": [
+      {
+        "label": "Live app",
+        "href": "https://chatbot-web-murex.vercel.app"
+      },
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/chatbot"
+      }
+    ],
+    "liveUrl": "https://chatbot-web-murex.vercel.app"
   }
 ]
