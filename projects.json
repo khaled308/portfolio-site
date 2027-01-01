@@ -1,5 +1,51 @@
 [
   {
+    "category": "backend devops",
+    "number": "01",
+    "type": "Backend · Cloud",
+    "title": "Viewly",
+    "subtitle": "A video platform split into four services.",
+    "description": "Upload, transcoding, and playback are treated as three different problems: network, CPU, and access control. Each gets its own process and boundary.",
+    "highlights": [
+      {
+        "lead": "Multipart uploads",
+        "text": "send the file to S3 in parts sized by a constant the environment can change, so the API handles one chunk at a time and never the whole video."
+      },
+      {
+        "lead": "Kafka",
+        "text": "hands each completed upload to a separate transcoder that consumes the topic in its own process."
+      },
+      {
+        "lead": "Three HLS renditions",
+        "text": "at 320x180, 854x480 and 1280x720 are cut into ten-second segments by ffmpeg."
+      },
+      {
+        "lead": "A private bucket",
+        "text": "serves playback through presigned URLs that expire after an hour, so the watch service decides who gets a URL and for how long."
+      }
+    ],
+    "flow": [
+      "Upload service",
+      "Kafka",
+      "ffmpeg transcoder",
+      "Watch service"
+    ],
+    "tags": [
+      "Next.js",
+      "Express",
+      "Kafka",
+      "ffmpeg",
+      "S3",
+      "PostgreSQL"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/viewly"
+      }
+    ]
+  },
+  {
     "category": "backend",
     "number": "02",
     "type": "Backend API",

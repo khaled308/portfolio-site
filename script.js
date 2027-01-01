@@ -1,12 +1,20 @@
       (function () {
         var filterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
-        var projectCards = Array.prototype.slice.call(document.querySelectorAll(".project-card"));
         var workCount = document.getElementById("work-count");
+        var activeFilter = "all";
+
+        // Read the cards from the page each time instead of once at load: the
+        // cards rendered from projects.json replace the hand-written ones after
+        // this script has already run.
+        function currentCards() {
+          return Array.prototype.slice.call(document.querySelectorAll(".project-card"));
+        }
 
         function applyFilter(filter) {
           var visible = 0;
+          activeFilter = filter;
 
-          projectCards.forEach(function (card) {
+          currentCards().forEach(function (card) {
             var categories = (card.getAttribute("data-category") || "").split(" ");
             var shouldShow = filter === "all" || categories.indexOf(filter) !== -1;
             card.hidden = !shouldShow;
@@ -27,6 +35,15 @@
             applyFilter(button.getAttribute("data-filter"));
           });
         });
+
+        // The count label states how many cards are actually in the grid, so it
+        // is derived from the page rather than written into the markup. The
+        // rendered cards call this again once they have replaced the old ones.
+        window.refreshWorkCount = function () {
+          applyFilter(activeFilter);
+        };
+
+        applyFilter("all");
 
         var copyButton = document.getElementById("copy-email");
         var copyStatus = document.getElementById("copy-status");
@@ -206,6 +223,10 @@
     existing.forEach(function (card) {
       card.remove();
     });
+
+    // The grid now holds the rendered cards, so the count is recomputed from
+    // them: it is never a fixed number.
+    if (typeof window.refreshWorkCount === "function") window.refreshWorkCount();
   }
 
   function init() {
