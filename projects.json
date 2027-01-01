@@ -1,53 +1,7 @@
 [
   {
-    "category": "backend devops",
-    "number": "01",
-    "type": "Backend · Cloud",
-    "title": "Viewly",
-    "subtitle": "A video platform split into four services.",
-    "description": "Upload, transcoding, and playback are treated as three different problems: network, CPU, and access control. Each gets its own process and boundary.",
-    "highlights": [
-      {
-        "lead": "Multipart uploads",
-        "text": "send the file to S3 in parts sized by a constant the environment can change, so the API handles one chunk at a time and never the whole video."
-      },
-      {
-        "lead": "Kafka",
-        "text": "hands each completed upload to a separate transcoder that consumes the topic in its own process."
-      },
-      {
-        "lead": "Three HLS renditions",
-        "text": "at 320x180, 854x480 and 1280x720 are cut into ten-second segments by ffmpeg."
-      },
-      {
-        "lead": "A private bucket",
-        "text": "serves playback through presigned URLs that expire after an hour, so the watch service decides who gets a URL and for how long."
-      }
-    ],
-    "flow": [
-      "Upload service",
-      "Kafka",
-      "ffmpeg transcoder",
-      "Watch service"
-    ],
-    "tags": [
-      "Next.js",
-      "Express",
-      "Kafka",
-      "ffmpeg",
-      "S3",
-      "PostgreSQL"
-    ],
-    "links": [
-      {
-        "label": "Repository",
-        "href": "https://github.com/khaled308/viewly"
-      }
-    ]
-  },
-  {
     "category": "backend",
-    "number": "02",
+    "number": "01",
     "type": "Backend API",
     "title": "E-commerce REST API",
     "subtitle": "A contract-first API in TypeScript.",
@@ -108,214 +62,8 @@
     "liveUrl": "https://ecommerce-api-node-five.vercel.app"
   },
   {
-    "category": "backend devops",
-    "number": "03",
-    "type": "Realtime",
-    "title": "Real-Time Chat",
-    "subtitle": "Messaging across more than one server.",
-    "description": "Two backend instances run in the same Compose stack, forcing the multi-instance WebSocket problem into the open instead of hiding it behind one process.",
-    "highlights": [
-      {
-        "lead": "Cookie-authenticated WebSockets",
-        "text": "verify the JWT during the handshake."
-      },
-      {
-        "lead": "Redis pub/sub",
-        "text": "routes messages to the instance holding the recipient."
-      },
-      {
-        "lead": "MongoDB persistence",
-        "text": "happens before delivery."
-      }
-    ],
-    "flow": [
-      "Client A",
-      "Instance A",
-      "Redis",
-      "Instance B"
-    ],
-    "tags": [
-      "Express",
-      "ws",
-      "Redis",
-      "MongoDB",
-      "Docker"
-    ],
-    "links": [
-      {
-        "label": "Repository",
-        "href": "https://github.com/khaled308/chat-app"
-      }
-    ]
-  },
-  {
     "category": "backend",
-    "number": "04",
-    "type": "Data model",
-    "title": "Blogify",
-    "subtitle": "A publishing platform, modelled properly.",
-    "description": "The interesting work is the relationship graph: follows, blocks, likes, profile views, and comments that can reply to other comments.",
-    "highlights": [
-      {
-        "lead": "9 Prisma models",
-        "text": "with composite keys preventing duplicate relationships."
-      },
-      {
-        "lead": "Nested comments",
-        "text": "use a self-referencing relation with cascade rules."
-      },
-      {
-        "lead": "Zod at the request edge",
-        "text": "keeps invalid input out of services."
-      }
-    ],
-    "flow": [
-      "React",
-      "Zod",
-      "Express",
-      "Prisma",
-      "MySQL"
-    ],
-    "tags": [
-      "TypeScript",
-      "Prisma",
-      "MySQL",
-      "Zod",
-      "React"
-    ],
-    "links": [
-      {
-        "label": "Repository",
-        "href": "https://github.com/khaled308/blogify"
-      }
-    ]
-  },
-  {
-    "category": "devops backend",
-    "number": "05",
-    "type": "DevOps",
-    "title": "Three-Tier Stack",
-    "subtitle": "One system, built twice: Compose and Kubernetes.",
-    "description": "The same four services run behind an Nginx gateway in Docker Compose, then again as Kubernetes manifests on kind.",
-    "highlights": [
-      {
-        "lead": "One published port:",
-        "text": "the gateway is the only public entry point."
-      },
-      {
-        "lead": "Internal database network",
-        "text": "gives PostgreSQL no route to the internet."
-      },
-      {
-        "lead": "Healthchecks",
-        "text": "replace sleep loops during startup."
-      }
-    ],
-    "flow": [
-      "Browser",
-      "Nginx",
-      "Node API",
-      "PostgreSQL"
-    ],
-    "tags": [
-      "Nginx",
-      "Docker Compose",
-      "Kubernetes",
-      "kind",
-      "PostgreSQL"
-    ],
-    "links": [
-      {
-        "label": "Repository",
-        "href": "https://github.com/khaled308/three-tier-devops-project"
-      }
-    ]
-  },
-  {
-    "category": "devops",
-    "number": "06",
-    "type": "AWS · IaC",
-    "title": "AWS Three-Tier IaC",
-    "subtitle": "A cloud network described as reusable modules.",
-    "description": "Terraform builds the VPC, security groups, load balancer, and autoscaling compute tier as separate concerns with explicit inputs and outputs.",
-    "highlights": [
-      {
-        "lead": "Public and private subnets",
-        "text": "across two availability zones."
-      },
-      {
-        "lead": "Application Load Balancer",
-        "text": "fronts the compute tier."
-      },
-      {
-        "lead": "Auto Scaling group",
-        "text": "keeps two instances and can grow to five."
-      }
-    ],
-    "flow": [
-      "Terraform",
-      "VPC",
-      "ALB",
-      "Auto Scaling"
-    ],
-    "tags": [
-      "Terraform",
-      "AWS VPC",
-      "ALB",
-      "EC2",
-      "RDS"
-    ],
-    "links": [
-      {
-        "label": "Repository",
-        "href": "https://github.com/khaled308/3-tier-architecture-aws-terraform"
-      }
-    ]
-  },
-  {
-    "category": "devops",
-    "number": "07",
-    "type": "CI/CD",
-    "title": "Terraform + Ansible Pipeline",
-    "subtitle": "From infrastructure apply to a running container.",
-    "description": "A GitLab pipeline connects tools that do not naturally know about each other: Terraform creates the host, Ansible configures it, Docker runs the workload.",
-    "highlights": [
-      {
-        "lead": "Remote state in S3",
-        "text": "keeps local and pipeline runs aligned."
-      },
-      {
-        "lead": "Generated Ansible inventory",
-        "text": "carries the new instance IP forward."
-      },
-      {
-        "lead": "Six stages",
-        "text": ", including validate and a manually gated destroy."
-      }
-    ],
-    "flow": [
-      "GitLab CI",
-      "Terraform",
-      "Ansible",
-      "Docker"
-    ],
-    "tags": [
-      "Terraform",
-      "Ansible",
-      "AWS",
-      "GitLab CI",
-      "Docker"
-    ],
-    "links": [
-      {
-        "label": "Repository",
-        "href": "https://github.com/khaled308/terraform-ansible-cicd"
-      }
-    ]
-  },
-  {
-    "category": "backend",
-    "number": "08",
+    "number": "02",
     "type": "Generative AI",
     "title": "LLM Chat Application",
     "subtitle": "A chat app where the answer is written onto the screen.",
@@ -368,5 +116,257 @@
       }
     ],
     "liveUrl": "https://chatbot-web-murex.vercel.app"
+  },
+  {
+    "category": "backend devops",
+    "number": "03",
+    "type": "Backend · Cloud",
+    "title": "Viewly",
+    "subtitle": "A video platform split into four services.",
+    "description": "Upload, transcoding, and playback are treated as three different problems: network, CPU, and access control. Each gets its own process and boundary.",
+    "highlights": [
+      {
+        "lead": "Multipart uploads",
+        "text": "send the file to S3 in parts sized by a constant the environment can change, so the API handles one chunk at a time and never the whole video."
+      },
+      {
+        "lead": "Kafka",
+        "text": "hands each completed upload to a separate transcoder that consumes the topic in its own process."
+      },
+      {
+        "lead": "Three HLS renditions",
+        "text": "at 320x180, 854x480 and 1280x720 are cut into ten-second segments by ffmpeg."
+      },
+      {
+        "lead": "A private bucket",
+        "text": "serves playback through presigned URLs that expire after an hour, so the watch service decides who gets a URL and for how long."
+      }
+    ],
+    "flow": [
+      "Upload service",
+      "Kafka",
+      "ffmpeg transcoder",
+      "Watch service"
+    ],
+    "tags": [
+      "Next.js",
+      "Express",
+      "Kafka",
+      "ffmpeg",
+      "S3",
+      "PostgreSQL"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/viewly"
+      }
+    ]
+  },
+  {
+    "category": "backend devops",
+    "number": "04",
+    "type": "Realtime",
+    "title": "Real-Time Chat",
+    "subtitle": "Messaging across more than one server.",
+    "description": "Two backend instances run in the same Compose stack, forcing the multi-instance WebSocket problem into the open instead of hiding it behind one process.",
+    "highlights": [
+      {
+        "lead": "Cookie-authenticated WebSockets",
+        "text": "verify the JWT during the handshake."
+      },
+      {
+        "lead": "Redis pub/sub",
+        "text": "routes messages to the instance holding the recipient."
+      },
+      {
+        "lead": "MongoDB persistence",
+        "text": "happens before delivery."
+      }
+    ],
+    "flow": [
+      "Client A",
+      "Instance A",
+      "Redis",
+      "Instance B"
+    ],
+    "tags": [
+      "Express",
+      "ws",
+      "Redis",
+      "MongoDB",
+      "Docker"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/chat-app"
+      }
+    ]
+  },
+  {
+    "category": "backend",
+    "number": "05",
+    "type": "Data model",
+    "title": "Blogify",
+    "subtitle": "A publishing platform, modelled properly.",
+    "description": "The interesting work is the relationship graph: follows, blocks, likes, profile views, and comments that can reply to other comments.",
+    "highlights": [
+      {
+        "lead": "9 Prisma models",
+        "text": "with composite keys preventing duplicate relationships."
+      },
+      {
+        "lead": "Nested comments",
+        "text": "use a self-referencing relation with cascade rules."
+      },
+      {
+        "lead": "Zod at the request edge",
+        "text": "keeps invalid input out of services."
+      }
+    ],
+    "flow": [
+      "React",
+      "Zod",
+      "Express",
+      "Prisma",
+      "MySQL"
+    ],
+    "tags": [
+      "TypeScript",
+      "Prisma",
+      "MySQL",
+      "Zod",
+      "React"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/blogify"
+      }
+    ]
+  },
+  {
+    "category": "devops backend",
+    "number": "06",
+    "type": "DevOps",
+    "title": "Three-Tier Stack",
+    "subtitle": "One system, built twice: Compose and Kubernetes.",
+    "description": "The same four services run behind an Nginx gateway in Docker Compose, then again as Kubernetes manifests on kind.",
+    "highlights": [
+      {
+        "lead": "One published port:",
+        "text": "the gateway is the only public entry point."
+      },
+      {
+        "lead": "Internal database network",
+        "text": "gives PostgreSQL no route to the internet."
+      },
+      {
+        "lead": "Healthchecks",
+        "text": "replace sleep loops during startup."
+      }
+    ],
+    "flow": [
+      "Browser",
+      "Nginx",
+      "Node API",
+      "PostgreSQL"
+    ],
+    "tags": [
+      "Nginx",
+      "Docker Compose",
+      "Kubernetes",
+      "kind",
+      "PostgreSQL"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/three-tier-devops-project"
+      }
+    ]
+  },
+  {
+    "category": "devops",
+    "number": "07",
+    "type": "AWS · IaC",
+    "title": "AWS Three-Tier IaC",
+    "subtitle": "A cloud network described as reusable modules.",
+    "description": "Terraform builds the VPC, security groups, load balancer, and autoscaling compute tier as separate concerns with explicit inputs and outputs.",
+    "highlights": [
+      {
+        "lead": "Public and private subnets",
+        "text": "across two availability zones."
+      },
+      {
+        "lead": "Application Load Balancer",
+        "text": "fronts the compute tier."
+      },
+      {
+        "lead": "Auto Scaling group",
+        "text": "keeps two instances and can grow to five."
+      }
+    ],
+    "flow": [
+      "Terraform",
+      "VPC",
+      "ALB",
+      "Auto Scaling"
+    ],
+    "tags": [
+      "Terraform",
+      "AWS VPC",
+      "ALB",
+      "EC2",
+      "RDS"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/3-tier-architecture-aws-terraform"
+      }
+    ]
+  },
+  {
+    "category": "devops",
+    "number": "08",
+    "type": "CI/CD",
+    "title": "Terraform + Ansible Pipeline",
+    "subtitle": "From infrastructure apply to a running container.",
+    "description": "A GitLab pipeline connects tools that do not naturally know about each other: Terraform creates the host, Ansible configures it, Docker runs the workload.",
+    "highlights": [
+      {
+        "lead": "Remote state in S3",
+        "text": "keeps local and pipeline runs aligned."
+      },
+      {
+        "lead": "Generated Ansible inventory",
+        "text": "carries the new instance IP forward."
+      },
+      {
+        "lead": "Six stages",
+        "text": ", including validate and a manually gated destroy."
+      }
+    ],
+    "flow": [
+      "GitLab CI",
+      "Terraform",
+      "Ansible",
+      "Docker"
+    ],
+    "tags": [
+      "Terraform",
+      "Ansible",
+      "AWS",
+      "GitLab CI",
+      "Docker"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/khaled308/terraform-ansible-cicd"
+      }
+    ]
   }
 ]
